@@ -264,3 +264,8 @@ input {
 .date-picker > button {
   padding: 0.4rem 0.7rem;
 }
+
+.reservation-actions {
+  display: flex;
+  gap: 0.5rem;
+}

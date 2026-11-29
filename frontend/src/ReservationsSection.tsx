@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { cancelReservation, getChargers, getMyReservations, type Charger, type Reservation } from './api'
+import { downloadIcs } from './ics'
 import { ReservationForm, type BookingPrefill } from './ReservationForm'
 import { formatUkTime } from './time'
 
@@ -26,6 +27,8 @@ export function ReservationsSection({ prefill }: { prefill: BookingPrefill | nul
       .catch((e: Error) => setError(e.message))
     loadReservations()
   }, [])
+
+  const locationOf = (chargerId: number) => chargers.find((charger) => charger.id === chargerId)?.location ?? ''
 
   async function handleCancel(reservation: Reservation) {
     if (!window.confirm(`Cancel booking at ${reservation.chargerName}?`)) return
@@ -66,9 +69,14 @@ export function ReservationsSection({ prefill }: { prefill: BookingPrefill | nul
                 <strong>{reservation.chargerName}</strong>: {formatUkTime(reservation.startTime)} –{' '}
                 {formatUkTime(reservation.endTime)}
               </span>
-              <button type="button" className="button-danger" onClick={() => handleCancel(reservation)}>
-                Cancel
-              </button>
+              <span className="reservation-actions">
+                <button type="button" onClick={() => downloadIcs(reservation, locationOf(reservation.chargerId))}>
+                  Add to calendar
+                </button>
+                <button type="button" className="button-danger" onClick={() => handleCancel(reservation)}>
+                  Cancel
+                </button>
+              </span>
             </li>
           ))}
         </ul>
