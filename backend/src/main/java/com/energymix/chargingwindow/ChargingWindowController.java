@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/energy")
 public class ChargingWindowController {
@@ -22,5 +24,11 @@ public class ChargingWindowController {
     @GetMapping("/charging-window")
     public ChargingWindow findCleanestWindow(@RequestParam @Min(1) @Max(6) int hours) {
         return service.findCleanestWindow(hours);
+    }
+
+    @Operation(summary = "Half-hourly clean energy forecast for tomorrow and the day after")
+    @GetMapping("/forecast")
+    public List<ForecastPoint> getForecast() {
+        return service.getForecast();
     }
 }

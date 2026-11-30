@@ -24,16 +24,15 @@ public class ChargingWindowService {
         this.clock = clock;
     }
 
+    public List<ForecastPoint> getForecast() {
+        return fetchForecast().stream()
+                .map(interval -> new ForecastPoint(interval.from(), roundToOneDecimal(interval.cleanPercentage())))
+                .toList();
+    }
+
     public ChargingWindow findCleanestWindow(int hours) {
         ZoneId zone = clock.getZone();
-        LocalDate tomorrow = LocalDate.now(clock).plusDays(1);
-        Instant from = tomorrow.atStartOfDay(zone).toInstant();
-        Instant to = tomorrow.plusDays(FORECAST_DAYS).atStartOfDay(zone).toInstant();
-
-        List<GenerationInterval> intervals = client.getGeneration(from, to).stream()
-                // API also returns the interval ending at `from` (previous day)
-                .filter(interval -> !interval.from().toInstant().isBefore(from))
-                .toList();
+        List<GenerationInterval> intervals = fetchForecast();
 
         int slots = hours * 2; // data comes in 30-minute intervals
         ChargingWindow best = null;
@@ -65,6 +64,22 @@ public class ChargingWindowService {
             throw new NotEnoughForecastDataException(hours);
         }
         // round only at the end - comparing windows must use full precision
-        return new ChargingWindow(best.start(), best.end(), Math.round(best.cleanPercentage() * 10) / 10.0);
+        return new ChargingWindow(best.start(), best.end(), roundToOneDecimal(best.cleanPercentage()));
+    }
+
+    // tomorrow and the day after, London days - the range both the window and the chart use
+    private List<GenerationInterval> fetchForecast() {
+        ZoneId zone = clock.getZone();
+        LocalDate tomorrow = LocalDate.now(clock).plusDays(1);
+        Instant from = tomorrow.atStartOfDay(zone).toInstant();
+        Instant to = tomorrow.plusDays(FORECAST_DAYS).atStartOfDay(zone).toInstant();
+        return client.getGeneration(from, to).stream()
+                // API also returns the interval ending at `from` (previous day)
+                .filter(interval -> !interval.from().toInstant().isBefore(from))
+                .toList();
+    }
+
+    private static double roundToOneDecimal(double value) {
+        return Math.round(value * 10) / 10.0;
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
@@ -20,6 +21,21 @@ class ChargingWindowControllerTest {
 
     @MockitoBean
     ChargingWindowService service;
+
+    @Test
+    void shouldReturnForecast() {
+        // given
+        when(service.getForecast()).thenReturn(List.of(
+                new ForecastPoint(OffsetDateTime.parse("2026-11-28T13:00Z"), 64.2)));
+
+        // when & then
+        assertThat(mvc.get().uri("/api/v1/energy/forecast"))
+                .hasStatus(HttpStatus.OK)
+                .bodyJson()
+                .isLenientlyEqualTo("""
+                        [{"from":"2026-11-28T13:00:00Z","cleanPercentage":64.2}]
+                        """);
+    }
 
     @Test
     void shouldReturnWindow_whenHoursAreValid() {

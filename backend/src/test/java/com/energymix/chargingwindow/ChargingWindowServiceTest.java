@@ -72,6 +72,20 @@ class ChargingWindowServiceTest {
                 .isInstanceOf(NotEnoughForecastDataException.class);
     }
 
+    @Test
+    void shouldReturnRoundedForecast_withoutPreviousDayInterval() {
+        // given
+        when(client.getGeneration(any(), any())).thenReturn(List.of(
+                interval("2026-07-01T22:30Z", 10),       // 23:30 London, 1 July -> dropped
+                interval("2026-07-01T23:00Z", 72.345))); // 00:00 London, 2 July
+
+        // when
+        List<ForecastPoint> result = service.getForecast();
+
+        // then
+        assertThat(result).containsExactly(new ForecastPoint(OffsetDateTime.parse("2026-07-01T23:00Z"), 72.3));
+    }
+
     // WIND = clean share, GAS = the rest
     private static GenerationInterval interval(String from, double clean) {
         OffsetDateTime start = OffsetDateTime.parse(from);
