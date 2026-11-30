@@ -73,17 +73,18 @@ class ChargingWindowServiceTest {
     }
 
     @Test
-    void shouldReturnRoundedForecast_withoutPreviousDayInterval() {
-        // given
+    void shouldReturnForecastFromCurrentHalfHour() {
+        // given - clock is 2026-07-01T10:00Z
         when(client.getGeneration(any(), any())).thenReturn(List.of(
-                interval("2026-07-01T22:30Z", 10),       // 23:30 London, 1 July -> dropped
-                interval("2026-07-01T23:00Z", 72.345))); // 00:00 London, 2 July
+                interval("2026-07-01T09:30Z", 10),       // already over -> dropped
+                interval("2026-07-01T10:00Z", 72.345))); // current half-hour
 
         // when
         List<ForecastPoint> result = service.getForecast();
 
         // then
-        assertThat(result).containsExactly(new ForecastPoint(OffsetDateTime.parse("2026-07-01T23:00Z"), 72.3));
+        assertThat(result).containsExactly(new ForecastPoint(OffsetDateTime.parse("2026-07-01T10:00Z"), 72.3));
+        verify(client).getGeneration(Instant.parse("2026-07-01T10:00:00Z"), Instant.parse("2026-07-03T23:00:00Z"));
     }
 
     // WIND = clean share, GAS = the rest

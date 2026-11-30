@@ -25,14 +25,17 @@ public class ChargingWindowService {
     }
 
     public List<ForecastPoint> getForecast() {
-        return fetchForecast().stream()
+        // from the start of the current half-hour, so the chart begins "now"
+        Instant from = Instant.ofEpochSecond(clock.instant().getEpochSecond() / 1800 * 1800);
+        return fetchFrom(from).stream()
                 .map(interval -> new ForecastPoint(interval.from(), roundToOneDecimal(interval.cleanPercentage())))
                 .toList();
     }
 
     public ChargingWindow findCleanestWindow(int hours) {
         ZoneId zone = clock.getZone();
-        List<GenerationInterval> intervals = fetchForecast();
+        Instant tomorrow = LocalDate.now(clock).plusDays(1).atStartOfDay(zone).toInstant();
+        List<GenerationInterval> intervals = fetchFrom(tomorrow);
 
         int slots = hours * 2; // data comes in 30-minute intervals
         ChargingWindow best = null;
@@ -67,14 +70,12 @@ public class ChargingWindowService {
         return new ChargingWindow(best.start(), best.end(), roundToOneDecimal(best.cleanPercentage()));
     }
 
-    // tomorrow and the day after, London days - the range both the window and the chart use
-    private List<GenerationInterval> fetchForecast() {
+    // up to the end of the day after tomorrow (London) - the API returns as much of it as it has
+    private List<GenerationInterval> fetchFrom(Instant from) {
         ZoneId zone = clock.getZone();
-        LocalDate tomorrow = LocalDate.now(clock).plusDays(1);
-        Instant from = tomorrow.atStartOfDay(zone).toInstant();
-        Instant to = tomorrow.plusDays(FORECAST_DAYS).atStartOfDay(zone).toInstant();
+        Instant to = LocalDate.now(clock).plusDays(1 + FORECAST_DAYS).atStartOfDay(zone).toInstant();
         return client.getGeneration(from, to).stream()
-                // API also returns the interval ending at `from` (previous day)
+                // API also returns the interval ending at `from`
                 .filter(interval -> !interval.from().toInstant().isBefore(from))
                 .toList();
     }

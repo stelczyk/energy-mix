@@ -28,7 +28,7 @@ function ForecastTooltip({ active, payload, label }: TooltipProps) {
 export function ForecastChart({ points, highlight }: Props) {
   return (
     <figure className="forecast">
-      <figcaption>Clean energy forecast (UK time)</figcaption>
+      <figcaption>Clean energy forecast from now (UK time)</figcaption>
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={toChartData(points)}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} className="forecast-grid" />

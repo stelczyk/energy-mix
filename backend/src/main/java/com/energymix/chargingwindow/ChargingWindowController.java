@@ -26,7 +26,7 @@ public class ChargingWindowController {
         return service.findCleanestWindow(hours);
     }
 
-    @Operation(summary = "Half-hourly clean energy forecast for tomorrow and the day after")
+    @Operation(summary = "Half-hourly clean energy forecast from the current half-hour to the end of the available forecast")
     @GetMapping("/forecast")
     public List<ForecastPoint> getForecast() {
         return service.getForecast();
