@@ -17,7 +17,7 @@ describe('DayCalendar', () => {
     ])
     const onSelect = vi.fn()
     const user = userEvent.setup()
-    render(<DayCalendar chargerId={1} date="2099-01-01" version={0} selected="" onSelect={onSelect} />)
+    render(<DayCalendar chargerId={1} date="2099-01-01" version={0} selected="" hours={1} onSelect={onSelect} />)
 
     expect((await screen.findByRole('button', { name: '10:30 mine' })).hasAttribute('disabled')).toBe(true)
     expect(screen.getByRole('button', { name: '12:00 booked' }).hasAttribute('disabled')).toBe(true)
@@ -31,9 +31,17 @@ describe('DayCalendar', () => {
     vi.mocked(getOccupiedSlots).mockResolvedValue([
       { startTime: '2000-01-01T10:00:00Z', endTime: '2000-01-01T11:00:00Z', mine: true },
     ])
-    render(<DayCalendar chargerId={1} date="2000-01-01" version={0} selected="" onSelect={vi.fn()} />)
+    render(<DayCalendar chargerId={1} date="2000-01-01" version={0} selected="" hours={1} onSelect={vi.fn()} />)
 
     expect((await screen.findByRole('button', { name: '10:00 past' })).hasAttribute('disabled')).toBe(true)
     expect(screen.getByRole('button', { name: '14:00 past' }).hasAttribute('disabled')).toBe(true)
+  })
+
+  it('highlights the whole selected range', async () => {
+    vi.mocked(getOccupiedSlots).mockResolvedValue([])
+    render(<DayCalendar chargerId={1} date="2099-01-01" version={0} selected="10:00" hours={2} onSelect={vi.fn()} />)
+
+    const highlighted = (await screen.findAllByRole('button')).filter((b) => b.classList.contains('slot-selected'))
+    expect(highlighted.map((b) => b.textContent)).toEqual(['10:00', '10:30', '11:00', '11:30'])
   })
 })

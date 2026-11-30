@@ -102,7 +102,7 @@ export function ReservationForm({ chargers, version, initial, onBooked }: Props)
           {saving ? 'Booking…' : 'Book'}
         </button>
       </div>
-      <DayCalendar chargerId={chargerId} date={date} version={version} selected={time} onSelect={setTime} />
+      <DayCalendar chargerId={chargerId} date={date} version={version} selected={time} hours={hours} onSelect={setTime} />
       {error && (
         <p role="alert" className="error">
           {error}
