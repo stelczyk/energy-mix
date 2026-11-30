@@ -37,6 +37,15 @@ describe('DayCalendar', () => {
     expect(screen.getByRole('button', { name: '14:00 past' }).hasAttribute('disabled')).toBe(true)
   })
 
+  it('warns when the selected range hits a booked slot', async () => {
+    vi.mocked(getOccupiedSlots).mockResolvedValue([
+      { startTime: '2099-01-01T11:00:00Z', endTime: '2099-01-01T12:00:00Z', mine: false },
+    ])
+    render(<DayCalendar chargerId={1} date="2099-01-01" version={0} selected="10:00" hours={2} onSelect={vi.fn()} />)
+
+    expect((await screen.findByRole('status')).textContent).toContain('not available')
+  })
+
   it('highlights the whole selected range', async () => {
     vi.mocked(getOccupiedSlots).mockResolvedValue([])
     render(<DayCalendar chargerId={1} date="2099-01-01" version={0} selected="10:00" hours={2} onSelect={vi.fn()} />)

@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react'
 import { getOccupiedSlots, type OccupiedSlot } from '../shared/api'
-import { HALF_HOURS, ukDateTime } from '../shared/time'
+import { HALF_HOURS, toMinutes, ukDateTime } from '../shared/time'
 
 const HALF_HOUR_MS = 30 * 60 * 1000
-
-// "14:30" -> 870
-const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
 
 // which half-hours of the given UK day are taken - "14:30" -> 'mine' | 'booked'
 // ponytail: grid always has 48 half-hours, so on the 2 DST-change nights one hour shows imperfectly
@@ -49,6 +46,10 @@ export function DayCalendar({ chargerId, date, version, selected, hours, onSelec
   // ponytail: a window crossing midnight is highlighted only up to 23:30 of this day
   const isSelected = (time: string) =>
     selected !== '' && toMinutes(time) >= selectedStart && toMinutes(time) < selectedStart + hours * 60
+  // past wins - matches "My reservations", which lists only upcoming bookings
+  const stateOf = (time: string) => (`${date}T${time}` < now ? 'past' : (taken.get(time) ?? 'free'))
+  // warn before "Book" instead of waiting for 409 from the backend
+  const conflict = HALF_HOURS.some((time) => isSelected(time) && stateOf(time) !== 'free')
 
   return (
     <div className="availability">
@@ -59,8 +60,7 @@ export function DayCalendar({ chargerId, date, version, selected, hours, onSelec
       )}
       <div className="day-calendar">
         {HALF_HOURS.map((time) => {
-          // past wins - matches "My reservations", which lists only upcoming bookings
-          const state = `${date}T${time}` < now ? 'past' : (taken.get(time) ?? 'free')
+          const state = stateOf(time)
           return (
             <button
               key={time}
@@ -75,6 +75,11 @@ export function DayCalendar({ chargerId, date, version, selected, hours, onSelec
           )
         })}
       </div>
+      {conflict && (
+        <p role="status" className="error">
+          This charger is not available for the whole selected time - try another charger or time.
+        </p>
+      )}
     </div>
   )
 }
