@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from 'react'
 import { createReservation, type Charger } from '../shared/api'
 import { DayCalendar } from './DayCalendar'
-import { HALF_HOURS, addDays, todayInUk } from '../shared/time'
+import { HALF_HOURS, addDays, toMinutes, todayInUk } from '../shared/time'
 
 const HOURS = [1, 2, 3, 4, 5, 6]
 
@@ -26,6 +26,11 @@ export function ReservationForm({ chargers, version, initial, onBooked }: Props)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const dateId = useId()
+
+  const endMinutes = toMinutes(time) + hours * 60
+  // the calendar shows one day - say where a window crossing midnight ends
+  const endsNextDay = endMinutes >= 24 * 60
+  const endTime = HALF_HOURS[(endMinutes / 30) % 48]
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -103,6 +108,7 @@ export function ReservationForm({ chargers, version, initial, onBooked }: Props)
         </button>
       </div>
       <DayCalendar chargerId={chargerId} date={date} version={version} selected={time} hours={hours} onSelect={setTime} />
+      {endsNextDay && <p className="notice">Continues until {endTime} the next day</p>}
       {error && (
         <p role="alert" className="error">
           {error}

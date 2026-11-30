@@ -41,6 +41,12 @@ describe('ReservationForm', () => {
     expect(getOccupiedSlots).toHaveBeenLastCalledWith(1, '2099-01-02')
   })
 
+  it('says where a window crossing midnight ends', () => {
+    render(<ReservationForm chargers={CHARGERS} version={0} initial={{ ...PREFILL, time: '23:00' }} onBooked={vi.fn()} />)
+
+    screen.getByText('Continues until 01:00 the next day')
+  })
+
   it('shows conflict message from backend', async () => {
     vi.mocked(createReservation).mockRejectedValue(new Error('This charger is already booked for the selected time.'))
     const user = userEvent.setup()

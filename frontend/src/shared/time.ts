@@ -40,3 +40,6 @@ export function formatUkTick(ms: number) {
     timeZone: 'Europe/London',
   })
 }
+
+// "14:30" -> 870
+export const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
