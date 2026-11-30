@@ -124,6 +124,11 @@ body {
   color: #e5484d;
 }
 
+.notice {
+  font-style: italic;
+  opacity: 0.8;
+}
+
 .reservations {
   margin-top: 2rem;
 }

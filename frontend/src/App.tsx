@@ -10,9 +10,19 @@ export default function App() {
   const [days, setDays] = useState<DailyMix[]>([])
   const [error, setError] = useState<string | null>(null)
   const [prefill, setPrefill] = useState<BookingPrefill | null>(null)
+  const [slow, setSlow] = useState(false)
 
   useEffect(() => {
-    getDailyMix().then(setDays).catch((e: Error) => setError(e.message))
+    // free Render backend sleeps when idle - the first request can take ~1 min
+    const timer = setTimeout(() => setSlow(true), 3000)
+    getDailyMix()
+      .then(setDays)
+      .catch((e: Error) => setError(e.message))
+      .finally(() => {
+        clearTimeout(timer)
+        setSlow(false)
+      })
+    return () => clearTimeout(timer)
   }, [])
 
   function handleBookWindow(next: BookingPrefill) {
@@ -26,6 +36,11 @@ export default function App() {
         <h1>UK Energy Mix</h1>
         <ThemeSelect />
       </header>
+      {slow && (
+        <p role="status" className="notice">
+          Waking up the server (free hosting) – this can take up to a minute…
+        </p>
+      )}
       {error && <p role="alert" className="error">{error}</p>}
       <section className="days">
         {days.map((day) => (
