@@ -1,12 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getChargingWindow } from '../shared/api'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getChargingWindow, getForecast } from '../shared/api'
 import { ChargingWindowForm } from './ChargingWindowForm'
 
 vi.mock('../shared/api') // replace real HTTP calls with mocks
 
 describe('ChargingWindowForm', () => {
+  beforeEach(() => vi.mocked(getForecast).mockResolvedValue([]))
   afterEach(() => vi.resetAllMocks())
 
   it('requests selected hours and shows window in UK time', async () => {

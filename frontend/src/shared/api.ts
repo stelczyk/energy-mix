@@ -72,3 +72,10 @@ export interface OccupiedSlot {
 
 export const getOccupiedSlots = (chargerId: number, date: string) =>
   request<OccupiedSlot[]>(`/api/v1/chargers/${chargerId}/reservations?date=${date}`)
+
+export interface ForecastPoint {
+  from: string
+  cleanPercentage: number
+}
+
+export const getForecast = () => request<ForecastPoint[]>('/api/v1/energy/forecast')

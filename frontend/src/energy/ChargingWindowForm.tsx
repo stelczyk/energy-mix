@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
-import { getChargingWindow, type ChargingWindow } from '../shared/api'
+import { useEffect, useState, type FormEvent } from 'react'
+import { getChargingWindow, getForecast, type ChargingWindow, type ForecastPoint } from '../shared/api'
+import { ForecastChart } from './ForecastChart'
 import type { BookingPrefill } from '../reservations/ReservationForm'
 import { formatUkTime, ukDateTime } from '../shared/time'
 
@@ -16,6 +17,14 @@ export function ChargingWindowForm({ onBook }: { onBook?: (prefill: BookingPrefi
   const [result, setResult] = useState<ChargingWindow | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [forecast, setForecast] = useState<ForecastPoint[]>([])
+
+  useEffect(() => {
+    // chart is an extra - if it fails, the form still works, so the error is ignored on purpose
+    getForecast()
+      .then(setForecast)
+      .catch(() => {})
+  }, [])
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault() // no full page reload on submit
@@ -69,6 +78,7 @@ export function ChargingWindowForm({ onBook }: { onBook?: (prefill: BookingPrefi
           )}
         </>
       )}
+      {forecast.length > 0 && <ForecastChart points={forecast} highlight={result} />}
     </section>
   )
 }

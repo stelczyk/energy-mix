@@ -269,3 +269,46 @@ input {
   display: flex;
   gap: 0.5rem;
 }
+
+.forecast {
+  margin: 1.5rem 0 0;
+}
+
+.forecast figcaption {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.forecast-line,
+.forecast-line path {
+  stroke: light-dark(#008a17, #0aac23);
+}
+
+.forecast-window {
+  fill: light-dark(#257de0, #338ced);
+  fill-opacity: 0.2;
+}
+
+.forecast-grid line {
+  stroke: #8884;
+}
+
+.forecast :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.forecast-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: Canvas; /* system background colour of the current theme */
+  font-size: 0.85rem;
+}
+
+.forecast-dot {
+  fill: light-dark(#008a17, #0aac23);
+  stroke: Canvas;
+}

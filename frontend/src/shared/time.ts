@@ -30,3 +30,13 @@ export function addDays(date: string, days: number) {
   d.setUTCDate(d.getUTCDate() + days)
   return d.toISOString().slice(0, 10)
 }
+
+// short axis label, e.g. "Tue 12:00", in UK time
+export function formatUkTick(ms: number) {
+  return new Date(ms).toLocaleString('en-GB', {
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/London',
+  })
+}
