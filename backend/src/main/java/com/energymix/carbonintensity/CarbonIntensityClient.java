@@ -1,6 +1,7 @@
 package com.energymix.carbonintensity;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.DefaultUriBuilderFactory;
@@ -21,6 +22,7 @@ public class CarbonIntensityClient {
         this.restClient = builder.uriBuilderFactory(uriFactory).build();
     }
 
+    @Cacheable("generation")
     public List<GenerationInterval> getGeneration(Instant from, Instant to) {
         GenerationResponse response = restClient.get()
                 .uri("/generation/{from}/{to}", from, to)
