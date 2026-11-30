@@ -1,7 +1,7 @@
 package com.energymix;
 
 import com.energymix.chargingwindow.NotEnoughForecastDataException;
-import com.energymix.reservation.ChargerNotFoundException;
+import com.energymix.charger.ChargerNotFoundException;
 import com.energymix.reservation.InvalidReservationException;
 import com.energymix.reservation.ReservationConflictException;
 import com.energymix.reservation.ReservationNotFoundException;

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { cancelReservation, getChargers, getMyReservations, type Charger, type Reservation } from './api'
+import { cancelReservation, getChargers, getMyReservations, type Charger, type Reservation } from '../shared/api'
 import { downloadIcs } from './ics'
 import { ReservationForm, type BookingPrefill } from './ReservationForm'
-import { formatUkTime } from './time'
+import { formatUkTime } from '../shared/time'
 
 export function ReservationsSection({ prefill }: { prefill: BookingPrefill | null }) {
   const [chargers, setChargers] = useState<Charger[]>([])

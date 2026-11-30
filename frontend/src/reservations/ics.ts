@@ -1,4 +1,4 @@
-import type { Reservation } from './api'
+import type { Reservation } from '../shared/api'
 
 // 2026-11-30T03:30:00Z -> 20261130T033000Z (iCalendar UTC format)
 const toIcsDate = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, '')

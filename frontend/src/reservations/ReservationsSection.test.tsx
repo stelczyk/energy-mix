@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cancelReservation, getChargers, getMyReservations, getOccupiedSlots } from './api'
+import { cancelReservation, getChargers, getMyReservations, getOccupiedSlots } from '../shared/api'
 import { ReservationsSection } from './ReservationsSection'
 
-vi.mock('./api')
+vi.mock('../shared/api')
 
 const RESERVATION = {
   id: 7,

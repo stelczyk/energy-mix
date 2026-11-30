@@ -1,6 +1,7 @@
 package com.energymix.reservation;
 
 import com.energymix.charger.Charger;
+import com.energymix.charger.ChargerNotFoundException;
 import com.energymix.charger.ChargerRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { getOccupiedSlots, type OccupiedSlot } from './api'
-import { HALF_HOURS, ukDateTime } from './time'
+import { getOccupiedSlots, type OccupiedSlot } from '../shared/api'
+import { HALF_HOURS, ukDateTime } from '../shared/time'
 
 const HALF_HOUR_MS = 30 * 60 * 1000
 

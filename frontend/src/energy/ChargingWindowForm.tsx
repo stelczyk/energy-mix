@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { getChargingWindow, type ChargingWindow } from './api'
-import type { BookingPrefill } from './ReservationForm'
-import { formatUkTime, ukDateTime } from './time'
+import { getChargingWindow, type ChargingWindow } from '../shared/api'
+import type { BookingPrefill } from '../reservations/ReservationForm'
+import { formatUkTime, ukDateTime } from '../shared/time'
 
 const HOURS = [1, 2, 3, 4, 5, 6]
 

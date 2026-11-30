@@ -1,4 +1,4 @@
-package com.energymix.reservation;
+package com.energymix.charger;
 
 public class ChargerNotFoundException extends RuntimeException {
 

@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getOccupiedSlots } from './api'
+import { getOccupiedSlots } from '../shared/api'
 import { DayCalendar } from './DayCalendar'
 
-vi.mock('./api')
+vi.mock('../shared/api')
 
 describe('DayCalendar', () => {
   afterEach(() => vi.resetAllMocks())

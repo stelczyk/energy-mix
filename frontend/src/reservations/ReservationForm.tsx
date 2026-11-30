@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from 'react'
-import { createReservation, type Charger } from './api'
+import { createReservation, type Charger } from '../shared/api'
 import { DayCalendar } from './DayCalendar'
-import { HALF_HOURS, addDays, todayInUk } from './time'
+import { HALF_HOURS, addDays, todayInUk } from '../shared/time'
 
 const HOURS = [1, 2, 3, 4, 5, 6]
 

@@ -1,5 +1,5 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
-import type { DailyMix } from './api'
+import type { DailyMix } from '../shared/api'
 
 // fixed order = order of the colour-blind-safe palette, so neighbouring slices stay distinguishable
 const FUELS = ['WIND', 'GAS', 'HYDRO', 'SOLAR', 'IMPORTS', 'BIOMASS', 'NUCLEAR', 'COAL', 'OTHER']

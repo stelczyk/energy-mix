@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createReservation, getOccupiedSlots } from './api'
+import { createReservation, getOccupiedSlots } from '../shared/api'
 import { ReservationForm } from './ReservationForm'
 
-vi.mock('./api')
+vi.mock('../shared/api')
 
 const CHARGERS = [{ id: 1, name: "King's Cross Hub", location: 'London' }]
 const PREFILL = { date: '2099-01-01', time: '14:30', hours: 2 }

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { getDailyMix, type DailyMix } from './api'
-import { ChargingWindowForm } from './ChargingWindowForm'
-import { EnergyMixChart } from './EnergyMixChart'
-import type { BookingPrefill } from './ReservationForm'
-import { ReservationsSection } from './ReservationsSection'
-import { ThemeSelect } from './ThemeSelect'
+import { getDailyMix, type DailyMix } from './shared/api'
+import { ChargingWindowForm } from './energy/ChargingWindowForm'
+import { EnergyMixChart } from './energy/EnergyMixChart'
+import type { BookingPrefill } from './reservations/ReservationForm'
+import { ReservationsSection } from './reservations/ReservationsSection'
+import { ThemeSelect } from './theme/ThemeSelect'
 
 export default function App() {
   const [days, setDays] = useState<DailyMix[]>([])

@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getChargingWindow } from './api'
+import { getChargingWindow } from '../shared/api'
 import { ChargingWindowForm } from './ChargingWindowForm'
 
-vi.mock('./api') // replace real HTTP calls with mocks
+vi.mock('../shared/api') // replace real HTTP calls with mocks
 
 describe('ChargingWindowForm', () => {
   afterEach(() => vi.resetAllMocks())
