@@ -21,7 +21,7 @@ interface Props {
 export function ReservationForm({ chargers, version, initial, onBooked }: Props) {
   const [chargerId, setChargerId] = useState(chargers[0].id)
   const [date, setDate] = useState(initial?.date ?? todayInUk())
-  const [time, setTime] = useState(initial?.time ?? '12:00')
+  const [time, setTime] = useState(initial?.time ?? '')
   const [hours, setHours] = useState(initial?.hours ?? 1)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -29,7 +29,7 @@ export function ReservationForm({ chargers, version, initial, onBooked }: Props)
 
   const endMinutes = toMinutes(time) + hours * 60
   // the calendar shows one day - say where a window crossing midnight ends
-  const endsNextDay = endMinutes >= 24 * 60
+  const endsNextDay = time !== '' && endMinutes >= 24 * 60
   const endTime = HALF_HOURS[(endMinutes / 30) % 48]
 
   async function handleSubmit(event: FormEvent) {
@@ -38,6 +38,7 @@ export function ReservationForm({ chargers, version, initial, onBooked }: Props)
     setError(null)
     try {
       await createReservation({ chargerId, startTime: `${date}T${time}:00`, hours })
+      setTime('') // the booked range is now "mine" - keeping it selected would show a conflict
       onBooked()
     } catch (e) {
       setError((e as Error).message)
@@ -85,7 +86,8 @@ export function ReservationForm({ chargers, version, initial, onBooked }: Props)
         </div>
         <label>
           Start (UK time)
-          <select value={time} onChange={(e) => setTime(e.target.value)}>
+          <select required value={time} onChange={(e) => setTime(e.target.value)}>
+            <option value="">Pick time</option>
             {HALF_HOURS.map((t) => (
               <option key={t} value={t}>
                 {t}

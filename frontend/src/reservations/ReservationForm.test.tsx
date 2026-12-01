@@ -29,6 +29,7 @@ describe('ReservationForm', () => {
 
     expect(createReservation).toHaveBeenCalledWith({ chargerId: 1, startTime: '2099-01-01T14:30:00', hours: 2 })
     expect(onBooked).toHaveBeenCalled()
+    expect((screen.getByLabelText('Start (UK time)') as HTMLSelectElement).value).toBe('')
   })
 
   it('switches day with arrows and reloads availability', async () => {
@@ -39,6 +40,12 @@ describe('ReservationForm', () => {
 
     expect((screen.getByLabelText('Date') as HTMLInputElement).value).toBe('2099-01-02')
     expect(getOccupiedSlots).toHaveBeenLastCalledWith(1, '2099-01-02')
+  })
+
+  it('starts with no time selected', () => {
+    render(<ReservationForm chargers={CHARGERS} version={0} onBooked={vi.fn()} />)
+
+    expect((screen.getByLabelText('Start (UK time)') as HTMLSelectElement).value).toBe('')
   })
 
   it('says where a window crossing midnight ends', () => {
