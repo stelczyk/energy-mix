@@ -32,18 +32,17 @@ Requirements: Java 21, Node 24, Docker.
 docker run -d -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:18-alpine
 
 cd backend
-cp .env.example .env   # points to the Docker database above
 ./mvnw spring-boot:run # http://localhost:8080
 
+# in a second terminal
 cd frontend
-cp .env.example .env
 npm install && npm run dev   # http://localhost:5173
 ```
 Tests: `./mvnw verify` (needs Docker) and `npm test`.
 
 | Variable | Description |
 |---|---|
-| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | PostgreSQL connection (backend) |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | PostgreSQL connection (backend), default: the local Docker database above |
 | `CORS_ALLOWED_ORIGINS` | allowed frontend origins, default `http://localhost:5173` |
 | `VITE_API_URL` | backend URL, set at frontend build time |
 
