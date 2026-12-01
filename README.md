@@ -21,12 +21,14 @@ Neon, Render, GitHub Actions
   that starts from the current half-hour.
 - Charger booking: day calendar with slots, the selected range highlighted,
   a warning before booking when it overlaps a taken slot, and "Book this window" prefill.
+  Calendar colors: **grey** – booked by someone else, **blue** – your booking, **faded** – already past,
+  **blue outline** – your current selection (red outline when it hits an unavailable slot).
 - My reservations with cancelling and "Add to calendar" (`.ics`).
 - Light / dark / system theme, responsive layout.
 
 ## Running locally
 
-Requirements: Java 21, Node 24, Docker.
+Requirements: Java 21, Node 24 and a running Docker (for the database and integration tests).
 
 ```bash
 docker run -d -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:18-alpine
